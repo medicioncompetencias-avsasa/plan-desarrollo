@@ -211,8 +211,8 @@ h2.sec{font-size:clamp(26px,4.5vw,36px);margin:40px 0 12px}
 <style>#vNew h1{font-size:44px;line-height:1;margin:8px 0 12px}</style>
 <div class="brand"><i></i>Panel del facilitador</div>
 <h1>Nueva sesión</h1>
-<p class="muted">Se genera un código de seis caracteres que tus participantes escribirán para entrar. Las respuestas se conservan mientras la sesión exista.</p>
-<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="mkSes" type="button">Crear sesión</button><button class="btn ghost" id="fOut1" type="button">Cerrar sesión de usuario</button></div>
+<p class="muted">Se genera un código de seis caracteres que tus participantes escribirán para entrar. Las respuestas se conservan mientras la sesión exista. Usa siempre el mismo navegador para dirigir la sesión: ahí queda guardado el control.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="mkSes" type="button">Crear sesión</button></div>
 <p class="err" id="newErr" role="alert"></p>
 </section>
 
@@ -645,11 +645,10 @@ $('#fLogin').onclick=async()=>{
   try{await auth.signInWithEmailAndPassword(em,pw)}catch(e){$('#loginErr').textContent=msgErr(e)}
 };
 $('#fPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('#fLogin').click()});
-async function outPanel(){cleanH();try{localStorage.removeItem('rueda_host')}catch(e){};await auth.signOut();show('vLogin')}
-['#fOut1','#hOut2','#hOut3'].forEach(s=>$(s).onclick=outPanel);
-async function afterLogin(u){
+function outPanel(){cleanH();try{localStorage.removeItem('rueda_host')}catch(e){};show('vNew')}
+['#hOut2','#hOut3'].forEach(s=>$(s).onclick=outPanel);
+async function startPanel(u){
   H.uid=u.uid;
-  if(!(await isAdmin(u.uid))){await auth.signOut();show('vLogin');$('#loginErr').textContent='Este usuario no tiene permiso de facilitador.';return}
   let c=null;try{c=localStorage.getItem('rueda_host')}catch(e){}
   if(c){try{const s=await sesRef(c).get();if(s.exists&&s.data().hostUid===u.uid){startHost(c);return}}catch(e){}}
   show('vNew');
@@ -765,8 +764,8 @@ function boot(){
   if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId||typeof firebase==='undefined'){show('vCfg');return}
   firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
   if(PANEL){
-    show('vLogin');
-    auth.onAuthStateChanged(u=>{if(u&&!u.isAnonymous)afterLogin(u);else if(!u&&!$('#vLogin').hidden){}else if(u&&u.isAnonymous){auth.signOut()}});
+    show('vNew');
+    ensureAuth().then(startPanel).catch(e=>{$('#newErr').textContent=msgErr(e)});
     return;
   }
   const c=(params.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
