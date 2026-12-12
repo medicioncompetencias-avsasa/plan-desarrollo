@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La Rueda de mi Liderazgo - Experiencia guiada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#17324D;--teal:#247C78;--beige:#F5F3ED;--white:#FFFFFF;--ink:#17324D;--muted:#5B6B7A;--line:#DAD6CB;--track:#E6E2D7;--prio:#B5483A;--dev:#D9A441;--cons:#247C78;--fort:#17324D;--display:"Instrument Serif",Georgia,serif;--body:Figtree,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--beige);color:var(--ink);font:400 16px/1.55 var(--body);min-height:100vh}
+h1,h2,h3{font-family:var(--display);font-weight:400;margin:0;text-wrap:balance;letter-spacing:-.01em}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+.narrow{max-width:560px}
+.brand{display:flex;align-items:center;gap:10px;padding:16px 0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--teal)}
+.brand i{width:10px;height:10px;border-radius:50%;background:var(--teal);display:inline-block}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:2px solid var(--navy);background:var(--navy);color:var(--white);padding:13px 24px;border-radius:999px;font-weight:600;transition:background .15s,border-color .15s,color .15s}
+.btn:hover:not(:disabled){background:var(--teal);border-color:var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--navy);border-color:var(--line)}
+.btn.ghost:hover:not(:disabled){background:transparent;color:var(--navy);border-color:var(--navy)}
+.btn.sm{padding:9px 16px;font-size:14px}
+.btn.warn{background:var(--prio);border-color:var(--prio)}
+.card{background:var(--white);border-radius:20px;padding:26px}
+.kicker{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal)}
+.muted{color:var(--muted)}
+.err{color:var(--prio);font-weight:600;font-size:14.5px;min-height:22px;margin-top:10px}
+.field{display:flex;flex-direction:column;gap:6px;margin-top:14px}
+.field label{font-size:13px;font-weight:600;color:var(--muted)}
+.field input{padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--white);width:100%}
+.foot{border-top:1px solid var(--line);margin-top:48px;padding:20px 0 32px;font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+.view{padding-bottom:12px}
+
+@keyframes pop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.tm{display:flex;align-items:center;gap:12px;margin:14px 0 0}
+.tmbar{flex:1;height:10px;background:var(--track);border-radius:99px;overflow:hidden}
+.tmbar i{display:block;height:100%;width:100%;background:var(--teal);border-radius:99px;transition:width .2s linear,background .3s}
+.tmbar i.low{background:var(--prio)}
+.tmn{font-family:var(--display);font-size:44px;line-height:1;min-width:2.2ch;text-align:right}
+.gsplit{display:flex;height:44px;border-radius:12px;overflow:hidden;font-weight:700;color:#fff;margin-top:10px}
+.gsplit div{display:flex;align-items:center;justify-content:center;white-space:nowrap;transition:width .6s ease}
+.gsplit .si{background:var(--teal)}.gsplit .no{background:var(--navy)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+
+<!-- Configuración pendiente -->
+<section class="view narrow" id="vCfg" hidden>
+<style>#vCfg h1{font-size:40px;margin:10px 0 12px}#vCfg code{background:var(--white);padding:2px 6px;border-radius:6px;font-size:14px}</style>
+<div class="brand"><i></i>La Rueda de mi Liderazgo</div>
+<div class="card"><h1>Falta conectar Firebase</h1><p class="muted">Esta aplicación necesita un servicio compartido para sincronizar al facilitador con los participantes. Abre el archivo y completa <code>apiKey</code> y <code>appId</code> en <code>FIREBASE_CONFIG</code>, al inicio del script. Las instrucciones están en el documento de publicación.</p></div>
+</section>
+
+<!-- PARTICIPANTE: entrar -->
+<section class="view narrow" id="vHome" hidden>
+<style>
+#vHome h1{font-size:clamp(46px,13vw,72px);line-height:.96;margin:8px 0 14px}
+#vHome h1 em{font-style:italic;color:var(--teal)}
+#vHome .lead{font-size:17px;color:var(--muted)}
+#code{font-size:30px;letter-spacing:.35em;text-transform:uppercase;text-align:center;font-weight:700;padding:14px}
+.priv{margin-top:18px;padding:14px 16px;border-left:4px solid var(--teal);background:var(--white);border-radius:0 12px 12px 0;font-size:14.5px}
+.fac{margin-top:26px;text-align:center;font-size:13.5px}
+.fac a{color:var(--muted)}
+</style>
+<div class="brand"><i></i>Taller «Liderar para lograr»</div>
+<h1>La Rueda de mi <em>Liderazgo</em></h1>
+<p class="lead">Ejercicio guiado en vivo. Entra con el código que comparte tu facilitador.</p>
+<div class="card" style="margin-top:22px">
+  <div class="field"><label for="code">Código de la sesión</label><input id="code" type="text" inputmode="text" autocomplete="off" autocapitalize="characters" maxlength="6" placeholder="••••••" spellcheck="false"></div>
+  <button class="btn" id="join" type="button" style="width:100%;margin-top:16px">Entrar al ejercicio</button>
+  <p class="err" id="homeErr" role="alert"></p>
+</div>
+<p class="priv"><b>Responde pensando en cómo actúas hoy como jefe, no en cómo crees que deberías actuar.</b> No hay respuestas correctas o incorrectas. No necesitas registrarte: se te asigna un código anónimo y el facilitador solo ve resultados del grupo, nunca tus respuestas individuales.</p>
+<p class="fac"><a href="?panel=1" id="facLink">Soy facilitador</a></p>
+<div class="foot"><span>Elaborado por la analista de medición de competencias de AVSA - V 2026</span></div>
+</section>
+
+<!-- PARTICIPANTE: sala de espera -->
+<section class="view narrow" id="vWait" hidden>
+<style>.pulse{width:14px;height:14px;border-radius:50%;background:var(--teal);display:inline-block;animation:pl 1.6s ease-in-out infinite}@keyframes pl{50%{opacity:.25}}#vWait h2{font-size:38px;margin:14px 0 10px}.me{display:inline-block;margin-top:14px;padding:8px 16px;border:1.5px solid var(--teal);border-radius:99px;font-weight:700;letter-spacing:.08em}</style>
+<div class="brand"><i></i>Taller «Liderar para lograr»</div>
+<div class="card"><span class="pulse" aria-hidden="true"></span><h2>Estás dentro</h2><p class="muted">Espera a que el facilitador inicie el ejercicio. Esta pantalla cambia sola cuando comience.</p><p class="me" id="meAlias"></p><p class="muted" style="margin-top:14px;font-size:14px">Tu código anónimo en esta sesión. Solo sirve para que el facilitador cuente cuántas personas están conectadas.</p></div>
+<div class="foot"><span>Elaborado por la analista de medición de competencias de AVSA - V 2026</span></div>
+</section>
+
+<!-- PARTICIPANTE: afirmación -->
+<section class="view narrow" id="vQ" hidden>
+<style>
+.qtop{padding:14px 0 10px;position:sticky;top:0;background:var(--beige);z-index:3}
+.qtop .row{display:flex;justify-content:space-between;font-size:13.5px;color:var(--muted);margin-bottom:8px;gap:10px}
+.qtop .row b{color:var(--navy)}
+.prog{height:6px;background:var(--track);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .3s}
+#qDim{margin:22px 0 6px}
+#qText{font-size:clamp(22px,5.6vw,30px);line-height:1.3;font-family:var(--display);margin:0 0 22px}
+.big{display:grid;grid-template-columns:44px 1fr;align-items:center;gap:12px;width:100%;text-align:left;padding:22px 20px;border:0;border-radius:18px;font-weight:700;font-size:18px;margin-top:12px;color:#fff;transition:opacity .15s,transform .15s}
+.big.si{background:var(--teal)}.big.no{background:var(--navy)}
+.big .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(255,255,255,.2);font-size:24px}
+.big small{display:block;font-weight:500;font-size:13px;opacity:.85;margin-top:2px}
+.big:hover:not(:disabled){transform:translateY(-2px)}
+.big[aria-pressed="true"]{box-shadow:0 0 0 4px var(--beige),0 0 0 8px var(--ink)}
+.big.dim{opacity:.45}
+.big:disabled{cursor:not-allowed}
+#qStatus{margin-top:16px;font-size:14.5px;min-height:22px}
+#qStatus.ok{color:var(--teal);font-weight:600}
+#qStatus.bad{color:var(--prio);font-weight:600}
+.closed{margin-top:14px;padding:12px 14px;background:var(--white);border-radius:12px;border-left:4px solid var(--dev);font-size:14.5px}
+</style>
+<div class="qtop"><div class="row"><span><b id="qNum">Afirmación 1 de 40</b></span><span id="qMine">0 respondidas</span></div><div class="prog" role="progressbar" aria-label="Avance del ejercicio" aria-valuemin="0" aria-valuemax="40" aria-valuenow="0" id="qProg"><i id="qBar"></i></div></div>
+<p class="kicker" id="qDim"></p>
+<h2 id="qText"></h2>
+<div class="tm" id="qTm" hidden><div class="tmbar"><i id="qTmBar"></i></div><span class="tmn" id="qTmN"></span></div>
+<button class="big si" id="bSi" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">✓</span><span>Sí, lo hago habitualmente<small>1 punto</small></span></button>
+<button class="big no" id="bNo" type="button" aria-pressed="false"><span class="ic" aria-hidden="true">✕</span><span>No, no lo hago habitualmente<small>0 puntos</small></span></button>
+<div class="closed" id="qClosed" hidden>Se cerraron las respuestas. Espera la siguiente afirmación.<div id="qGroup" hidden><p style="margin-top:10px;font-weight:600">Así respondió el grupo</p><div class="gsplit" id="qGsplit"></div></div></div>
+<p id="qStatus" role="status"></p>
+<p class="muted" style="font-size:13.5px;margin-top:18px">Puedes cambiar tu respuesta mientras la afirmación siga abierta. Nadie ve lo que respondes.</p>
+<div class="foot"><span>Elaborado por la analista de medición de competencias de AVSA - V 2026</span></div>
+</section>
+
+<!-- PARTICIPANTE: resultado -->
+<section class="view" id="vRes" hidden>
+<style>
+#vRes{padding-top:8px}
+.rh h1{font-size:clamp(36px,8vw,60px);line-height:1;margin-top:6px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:22px}
+.stat{background:var(--white);border-radius:16px;padding:14px 18px}
+.stat small{display:block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.stat strong{font-family:var(--display);font-weight:400;font-size:40px;line-height:1.15}
+.stat strong span{font-size:19px;color:var(--muted)}
+.wheelbox{background:var(--white);border-radius:20px;padding:18px 10px 20px;margin-top:14px;text-align:center}
+.wheelbox svg{width:100%;max-width:620px;height:auto;display:block;margin:0 auto}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:center;font-size:13px;margin-top:6px;padding:0 8px}
+.legend span,.chip{display:inline-flex;align-items:center;gap:7px}
+.dot{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.d-prio,.b-prio{background:var(--prio)}.d-dev,.b-dev{background:var(--dev)}.d-cons,.b-cons{background:var(--cons)}.d-fort,.b-fort{background:var(--fort)}
+.scalecap{font-size:13px;color:var(--muted);margin-top:10px;padding:0 12px}
+.f-prio{fill:var(--prio)}.f-dev{fill:var(--dev)}.f-cons{fill:var(--cons)}.f-fort{fill:var(--fort)}.f-track{fill:var(--track)}
+.wl{fill:var(--ink);font-family:var(--body);font-size:14px}
+.wl .sc{font-weight:700;fill:var(--teal)}
+.wbadge{fill:var(--navy)}.wbn{fill:#fff;font-family:var(--body);font-size:13px;font-weight:700;text-anchor:middle;dominant-baseline:central}
+.wc1{fill:var(--ink);font-family:var(--display);font-size:46px;text-anchor:middle}
+.wc2{fill:var(--muted);font-family:var(--body);font-size:13px;text-anchor:middle}
+@media (max-width:620px){.wn{display:none}}
+h2.sec{font-size:clamp(26px,4.5vw,36px);margin:40px 0 12px}
+.tbl{width:100%;border-collapse:collapse;background:var(--white);border-radius:16px;overflow:hidden}
+.tbl th{text-align:left;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:13px 16px;border-bottom:1px solid var(--line)}
+.tbl td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
+.tbl .dn{font-weight:600}
+.tbl td p{font-size:14px;color:var(--muted);margin-top:4px}
+.tbl td:nth-child(2){white-space:nowrap}
+.bar{height:6px;background:var(--track);border-radius:99px;margin-top:8px;overflow:hidden;min-width:90px}
+.bar i{display:block;height:100%;border-radius:99px}
+.chip{font-weight:600;font-size:14px}
+@media (max-width:640px){.tbl thead{display:none}.tbl,.tbl tbody,.tbl tr,.tbl td{display:block}.tbl tr{padding:10px 4px;border-bottom:1px solid var(--line)}.tbl tr:last-child{border-bottom:0}.tbl td{border:0;padding:4px 14px}}
+.rep{background:var(--white);border-radius:18px;padding:22px 22px 24px;margin-top:14px}
+.rep h3{font-size:27px;line-height:1.1;margin-bottom:10px}
+.rep h3 i{font-style:normal;color:var(--teal);margin-right:8px}
+.rep h4{font-size:15px;margin:16px 0 6px;font-weight:600}
+.rep h4 span{color:var(--muted);font-weight:500}
+.rep ul{margin:6px 0 0;padding-left:20px}.rep li{margin:5px 0}
+.rep .note{color:var(--muted);font-size:14.5px;margin-top:8px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pill{border:1.5px solid var(--teal);border-radius:99px;padding:5px 14px;font-weight:600;font-size:14.5px}
+.acts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:10px;counter-reset:a}
+.acts li{display:grid;grid-template-columns:36px 1fr;gap:10px;margin:0;padding:14px;border:1.5px solid var(--line);border-radius:14px;counter-increment:a}
+.acts li::before{content:counter(a);font-family:var(--display);font-size:30px;line-height:1;color:var(--teal)}
+.acts b{display:block}
+.disc{margin-top:20px;padding:15px 17px;background:var(--white);border-left:4px solid var(--teal);border-radius:0 12px 12px 0;font-size:14px;color:var(--muted)}
+.warnbox{margin-top:14px;padding:12px 14px;background:var(--white);border-left:4px solid var(--dev);border-radius:0 12px 12px 0;font-size:14.5px}
+#copybox{width:100%;min-height:130px;margin-top:12px;font:13px/1.5 var(--body);padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white)}
+</style>
+<div class="brand"><i></i>Taller «Liderar para lograr»</div>
+<div id="resBody"></div>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px"><button class="btn" id="cp" type="button">Copiar resumen</button><button class="btn ghost" id="leave" type="button">Salir</button></div>
+<p class="muted" id="cpHint" style="font-size:13.5px;margin-top:12px">Para conservar tu rueda, también puedes tomar una captura de pantalla.</p>
+<textarea id="copybox" readonly hidden aria-label="Resumen de tu informe"></textarea>
+<div class="foot"><span>Elaborado por la analista de medición de competencias de AVSA - V 2026</span><span>Taller «Liderar para lograr»</span></div>
+</section>
+
+<!-- FACILITADOR: ingreso -->
+<section class="view narrow" id="vLogin" hidden>
+<style>#vLogin h1{font-size:46px;line-height:1;margin:8px 0 12px}</style>
+<div class="brand"><i></i>Panel del facilitador</div>
+<h1>Ingresar como facilitador</h1>
+<p class="muted">Usa el correo y la contraseña de tu usuario administrador.</p>
+<div class="card" style="margin-top:18px">
+  <div class="field" style="margin-top:0"><label for="fEmail">Correo</label><input id="fEmail" type="email" autocomplete="username"></div>
+  <div class="field"><label for="fPass">Contraseña</label><input id="fPass" type="password" autocomplete="current-password"></div>
+  <button class="btn" id="fLogin" type="button" style="width:100%;margin-top:18px">Ingresar</button>
+  <p class="err" id="loginErr" role="alert"></p>
+</div>
+<p class="fac" style="margin-top:22px;text-align:center;font-size:13.5px"><a href="." style="color:var(--muted)">Soy participante</a></p>
+</section>
+
+<!-- FACILITADOR: crear sesión -->
+<section class="view narrow" id="vNew" hidden>
+<style>#vNew h1{font-size:44px;line-height:1;margin:8px 0 12px}</style>
+<div class="brand"><i></i>Panel del facilitador</div>
+<h1>Nueva sesión</h1>
+<p class="muted">Se genera un código de seis caracteres que tus participantes escribirán para entrar. Las respuestas se conservan mientras la sesión exista.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px"><button class="btn" id="mkSes" type="button">Crear sesión</button><button class="btn ghost" id="fOut1" type="button">Cerrar sesión de usuario</button></div>
+<p class="err" id="newErr" role="alert"></p>
+</section>
+
+<!-- FACILITADOR: sesión -->
+<section class="view" id="vHost" hidden>
+<style>
+.hbar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:12px 0}
+.hcode{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hcode .c{font-family:var(--display);font-size:46px;letter-spacing:.12em;line-height:1}
+.linkrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.linkrow code{background:var(--white);padding:6px 10px;border-radius:8px;word-break:break-all}
+.conn{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.state{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border-radius:99px;background:var(--navy);color:#fff}
+.hgrid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;align-items:start}
+@media (max-width:860px){.hgrid{grid-template-columns:1fr}}
+.stmt{padding:32px}
+.stmt .kicker{display:block;margin-bottom:10px}
+#hText{font-family:var(--display);font-size:clamp(28px,3.6vw,46px);line-height:1.2;margin:0}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.resp{margin-top:22px}
+.resp .row{display:flex;justify-content:space-between;font-weight:600;margin-bottom:8px;gap:10px}
+.rbar{height:14px;background:var(--track);border-radius:99px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--teal);width:0;transition:width .3s}
+.split{display:flex;height:54px;font-size:18px!important;border-radius:10px;overflow:hidden;margin-top:12px;font-weight:700;color:#fff;font-size:14px}
+.split div{display:flex;align-items:center;justify-content:center;min-width:0;white-space:nowrap}
+.split .si{background:var(--teal)}.split .no{background:var(--navy)}
+.map{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.map .col{display:grid;gap:4px}
+.map .h{font-size:11px;font-weight:700;color:var(--muted);text-align:center}
+.map button{height:26px;border:1.5px solid var(--line);background:var(--white);border-radius:6px;font-size:11px;font-weight:600;padding:0;color:var(--muted)}
+.map button.seen{background:var(--track)}
+.map button.cur{background:var(--navy);border-color:var(--navy);color:#fff}
+.people{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;max-height:170px;overflow:auto}
+.people span{font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:99px;border:1.5px solid var(--line);background:var(--white)}
+ .lobby{text-align:center;padding:36px 20px}
+.pin{font-family:var(--display);font-size:clamp(64px,16vw,150px);letter-spacing:.14em;line-height:1;margin:10px 0 8px;color:var(--navy);padding-left:.14em}
+.cnt{font-size:20px;margin:18px 0 6px}.cnt b{font-family:var(--display);font-size:54px;font-weight:400;vertical-align:-6px;color:var(--teal)}
+.people.big{justify-content:center;max-height:none;gap:10px;margin:14px auto 24px;max-width:760px}
+.people.big span{font-size:16px;padding:7px 18px}
+.people span.new{animation:pop .45s ease both}
+.people span.on{border-color:var(--teal);color:var(--teal)}
+.confirm{margin-top:14px;padding:14px;border-radius:12px;background:var(--beige);display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gnote{margin-top:12px;padding:12px 14px;background:var(--white);border-left:4px solid var(--dev);border-radius:0 12px 12px 0;font-size:14.5px}
+.gtop{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+@media (max-width:700px){.gtop{grid-template-columns:1fr}}
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:20px auto 6px;max-width:560px;height:230px}
+.podium .pl{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;font-size:14px;font-weight:600;min-width:0}
+.podium .bx{width:100%;background:var(--teal);color:#fff;border-radius:14px 14px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:10px;transform-origin:bottom;animation:rise .7s ease both;font-family:var(--display);font-size:38px;line-height:1}
+.podium .bx small{font:600 12px var(--body);opacity:.9;margin-top:4px}
+.podium .p1 .bx{background:var(--navy)}
+.gtop h4{margin:0 0 8px;font-size:14px}
+.gtop ol{margin:0;padding-left:20px;font-size:14.5px}.gtop li{margin:6px 0}
+</style>
+<div class="hbar">
+  <div class="hcode"><div><div class="kicker">Código de la sesión</div><div class="c" id="hCode"></div></div>
+    <div><div class="linkrow"><code id="hLink"></code><button class="btn ghost sm" id="hCopy" type="button">Copiar enlace</button></div></div></div>
+  <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="state" id="hState"></span><span class="conn"><i class="dot" style="background:var(--teal)"></i><span id="hConn">0 conectados</span></span></div>
+</div>
+
+<div id="hLobby" hidden>
+  <div class="card lobby">
+    <p class="kicker">Entra desde tu celular con este código</p>
+    <div class="pin" id="hPin"></div>
+    <p class="muted" id="hLobbyLink" style="word-break:break-all"></p>
+    <div class="cnt"><b id="hCount">0</b> <span id="hCountL">participantes</span></div>
+    <div class="people big" id="hPeopleL" aria-label="Participantes conectados"></div>
+    <div class="ctrl" style="justify-content:center"><button class="btn" id="hStart" type="button" style="font-size:19px;padding:16px 36px">Iniciar ejercicio</button><button class="btn ghost" id="hOut2" type="button">Salir del panel</button></div>
+  </div>
+</div>
+
+<div id="hLive" hidden>
+  <div class="hgrid">
+    <div>
+      <div class="card stmt">
+        <span class="kicker" id="hDim"></span>
+        <p id="hText" aria-live="polite"></p>
+        <div class="tm" id="hTm"><div class="tmbar"><i id="hTmBar"></i></div><span class="tmn" id="hTmN"></span></div>
+        <div class="resp">
+          <div class="row"><span id="hAns">0 de 0 han respondido</span><span id="hOpen" class="muted"></span></div>
+          <div class="rbar" aria-hidden="true"><i id="hRbar"></i></div>
+          <div id="hSplit"></div>
+        </div>
+        <div class="ctrl">
+          <button class="btn ghost" id="hPrev" type="button">Anterior</button>
+          <button class="btn ghost" id="hToggle" type="button">Cerrar respuestas</button>
+          <button class="btn" id="hNext" type="button">Siguiente</button>
+          <label class="muted" style="display:inline-flex;align-items:center;gap:8px;font-size:14px;margin-left:6px">Tiempo por afirmación <select id="hDur" style="font:inherit;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:#fff"><option value="0">Sin límite</option><option value="10">10 s</option><option value="20">20 s</option><option value="30">30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+        </div>
+        <div id="hConfirm" class="confirm" hidden><span>¿Finalizar el ejercicio? Los participantes verán su resultado individual.</span><button class="btn warn sm" id="hFinYes" type="button">Sí, finalizar</button><button class="btn ghost sm" id="hFinNo" type="button">Cancelar</button></div>
+        <div style="margin-top:14px"><button class="btn ghost sm" id="hFin" type="button">Finalizar ejercicio</button></div>
+      </div>
+    </div>
+    <div>
+      <div class="card"><h3 style="font-size:24px;margin-bottom:6px">Avance</h3><p class="muted" style="font-size:13.5px;margin-bottom:12px">Pulsa un número para ir a esa afirmación.</p><div class="map" id="hMap"></div></div>
+      <div class="card" style="margin-top:16px"><h3 style="font-size:24px">Participantes</h3><p class="muted" style="font-size:13.5px">Solo códigos anónimos.</p><div class="people" id="hPeople"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="hEnd" hidden>
+  <div class="card"><h2 style="font-size:clamp(30px,5vw,46px)">Resultados del grupo</h2><p class="muted" id="hEndSub" style="margin-top:6px"></p>
+    <div class="ctrl"><button class="btn ghost sm" id="hReopen" type="button">Reabrir ejercicio</button><button class="btn ghost sm" id="hNew" type="button">Nueva sesión</button><button class="btn ghost sm" id="hOut3" type="button">Salir del panel</button></div>
+    <div id="hGroup"></div>
+  </div>
+</div>
+<div class="foot"><span>Elaborado por la analista de medición de competencias de AVSA - V 2026</span><span>Los datos del grupo son autopercepción agregada, no una prueba psicométrica validada</span></div>
+</section>
+
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script><script>
+/* ====== CONFIGURACIÓN ======
+   Pega aquí los datos de tu app web de Firebase (Configuración del proyecto > Tus apps > Configuración del SDK).
+   Si ya usas el proyecto de Impulso AVSA, son los mismos valores que en su index.html. */
+const FIREBASE_CONFIG={
+  apiKey:'AIzaSyB-s1d9T3mGraJLS3R8tKFT_btpMTTMul8',
+  authDomain:'desarrollo-de-competenci-c4880.firebaseapp.com',
+  projectId:'desarrollo-de-competenci-c4880',
+  appId:'1:581294280081:web:f32a0c2c5d6f3edc009e30'
+};
+const MIN_GRUPO=3; /* mínimo de personas para mostrar datos del grupo */
+const DIMS=[
+{n:'Autoliderazgo',L:['Autoliderazgo'],d:'Gestión emocional, autocontrol, responsabilidad y capacidad de reconocer errores.',
+ q:['Cuando la producción del día va por debajo de la meta, me tomo unos minutos para calmarme antes de hablar con mi equipo.',
+    'Cuando una instrucción mía provocó un error o un reproceso, se lo reconozco al equipo en lugar de atribuirlo solo a quien lo ejecutó.',
+    'Cuando un trabajador me contradice frente a otros, respondo sin sarcasmo y sin levantar la voz.',
+    'Cuando no cumplo algo que prometí a mi equipo (un permiso, una dotación, una respuesta), les explico por qué no lo cumplí.',
+    'Ante un incumplimiento de meta, reviso primero qué decisiones o instrucciones mías contribuyeron, antes de buscar responsables en el equipo.'],
+ imp:'Bajo presión, el equipo copia lo que ve en su jefe. Si reaccionas con alteración o culpas a otros, las personas aprenden a esconder los errores y a avisarte tarde de los problemas. Tu manera de manejar tus emociones y de reconocer tus errores define cuánta confianza y claridad hay cuando algo sale mal.',
+ acc:[['Pausa antes de reaccionar','Antes de tu próxima reunión de resultados o conversación difícil, toma dos minutos para respirar y decidir qué quieres lograr con esa conversación.'],
+      ['Reconoce un error propio','Esta semana identifica una instrucción o decisión tuya que generó confusión o un reproceso, y cuéntale al equipo qué pasó y qué harás distinto.'],
+      ['Revisión de cada viernes','Anota en tres líneas qué situación te hizo perder la calma, cómo reaccionaste y qué harías diferente. Léelo después de cuatro semanas para ver patrones.']]},
+{n:'Dirección y claridad',L:['Dirección','y claridad'],d:'Asignación de responsabilidades, definición de objetivos, instrucciones y prioridades.',
+ q:['Al iniciar el turno o la semana, le digo al equipo cuáles son las prioridades y qué debe quedar terminado al final.',
+    'Cuando asigno una tarea nueva, le indico a la persona cómo sabré que quedó bien hecha (cantidad, calidad o tiempo).',
+    'Cuando cambian las prioridades operativas, le explico al equipo qué cambió y qué se deja de hacer de lo anterior.',
+    'Cada persona de mi equipo conoce la meta que le corresponde a ella, no solo la meta del área.',
+    'Cuando doy una instrucción compleja, le pido a la persona que me explique con sus palabras cómo la va a ejecutar.'],
+ imp:'Cuando las prioridades y las metas no están claras, el equipo trabaja duro pero en direcciones distintas: aparecen reprocesos, tareas a medias y el famoso «yo no sabía». La claridad es lo que convierte el esfuerzo de las personas en resultados.',
+ acc:[['Apertura de turno de cinco minutos','Al iniciar el turno o la semana, di en voz alta las tres prioridades y qué debe quedar terminado al final. Anótalas donde todos las vean.'],
+      ['Criterio de «bien hecho»','Cada vez que asignes una tarea nueva, agrega una frase: cómo sabrás que quedó bien (cantidad, calidad o tiempo).'],
+      ['Que me lo expliquen','Con tu próxima instrucción compleja, pide a la persona que te cuente cómo la va a ejecutar y ajusta lo que no coincida con lo que esperabas.']]},
+{n:'Comunicación',L:['Comunicación'],d:'Escucha, retroalimentación, conversaciones difíciles y claridad en la comunicación.',
+ q:['Cuando un trabajador me explica una situación, lo dejo terminar su idea sin interrumpirlo, aunque ya intuya lo que me va a decir.',
+    'Cuando un trabajador comete un error, converso con él en privado, no frente a sus compañeros.',
+    'Cuando retroalimento, describo el hecho concreto que observé (qué hizo y cuándo) en lugar de calificar a la persona.',
+    'Cuando debo dar una noticia incómoda (un cambio de turno, un llamado de atención, menos horas extras), la comunico yo mismo sin delegarla en otros.',
+    'Después de comunicar una decisión importante, pregunto a algunos integrantes del equipo qué entendieron.'],
+ imp:'Muchos problemas de calidad y de clima laboral nacen de algo que no se dijo, se dijo tarde o se dijo mal. Escuchar bien y dar retroalimentación oportuna evita que un error pequeño se repita y que un conflicto crezca.',
+ acc:[['Retroalimentación con hechos','Prepara tu próxima retroalimentación así: qué observé (un hecho concreto), qué efecto tuvo y qué necesito que cambie. Evita calificar a la persona.'],
+      ['Escucha sin interrumpir','En tu próxima conversación con un trabajador, deja que termine su idea completa y resume con tus palabras lo que dijo antes de responder.'],
+      ['Cierre de entendimiento','Después de comunicar una decisión importante, pregunta a dos o tres personas qué entendieron y qué cambia para ellas.']]},
+{n:'Desarrollo de personas',L:['Desarrollo','de personas'],d:'Enseñanza, acompañamiento, reconocimiento y fortalecimiento de capacidades.',
+ q:['Cuando un trabajador no domina una actividad, se la demuestro en su puesto y lo observo practicarla, en lugar de solo explicarla.',
+    'Sé qué actividades de su puesto le cuestan más a cada integrante de mi equipo.',
+    'Cuando alguien de mi equipo hace bien una tarea difícil, le digo específicamente qué hizo bien.',
+    'Procuro que al menos dos personas de mi equipo sepan hacer cada actividad crítica de mi área.',
+    'En el último semestre conversé con cada integrante de mi equipo sobre qué quiere aprender o a qué aspira en la empresa.'],
+ imp:'Un equipo que no domina sus actividades depende de ti para todo y pone en riesgo la operación cada vez que alguien falta. Enseñar en el puesto de trabajo y reconocer los avances aumenta la capacidad del equipo y libera tu tiempo.',
+ acc:[['Enseñar en el puesto','Elige una actividad que a alguien le cuesta. Muéstrala tú, haz que la practique contigo al lado y revisa su avance al final de la semana.'],
+      ['Reconocimiento específico','Esta semana dile a dos personas exactamente qué hicieron bien y qué efecto tuvo en el resultado.'],
+      ['Mapa de respaldo','Haz una lista de las actividades críticas de tu área y marca cuántas personas saben hacer cada una. Donde solo haya una, planea entrenar a otra.']]},
+{n:'Delegación y confianza',L:['Delegación','y confianza'],d:'Asignación de responsabilidades, autonomía, confianza y seguimiento.',
+ q:['Cuando delego una tarea, defino con la persona qué decisiones puede tomar sola y cuáles debe consultarme.',
+    'Delego actividades que yo podría hacer más rápido, aceptando que al principio la otra persona tarde más.',
+    'Cuando el resultado de un trabajador cumple el estándar, no lo corrijo ni lo rehago aunque yo lo habría hecho de otra manera.',
+    'Cuando delego, acuerdo con la persona uno o más momentos de revisión, en lugar de supervisar todo el tiempo.',
+    'Cuando alguien a quien le delegué se equivoca, converso para entender qué pasó antes de quitarle la responsabilidad.'],
+ imp:'Si todo pasa por ti, te conviertes en el cuello de botella del área: el equipo espera tu aprobación y tú no tienes tiempo para lo que solo tú puedes hacer. Delegar bien también demuestra confianza y hace crecer a las personas.',
+ acc:[['Delegar con límites claros','Escoge una tarea que hoy haces tú y delégala diciendo qué decisiones puede tomar la persona sola y cuáles debe consultarte.'],
+      ['Puntos de revisión acordados','Al delegar, fija con la persona uno o dos momentos de revisión, en lugar de supervisar todo el tiempo.'],
+      ['Primero conversar','Cuando alguien a quien delegaste se equivoque, conversa para entender qué pasó y qué apoyo necesita antes de retomar la tarea.']]},
+{n:'Gestión de resultados',L:['Gestión','de resultados'],d:'Seguimiento de indicadores, cumplimiento de objetivos, identificación de desviaciones y planes de acción.',
+ q:['Reviso los indicadores de mi área con una frecuencia definida (diaria o semanal), no solo cuando me los pide un superior.',
+    'Cuando un indicador se desvía de la meta, busco la causa con datos o con observación en campo antes de actuar.',
+    'Ante un incumplimiento, defino con el equipo un plan de acción con responsable y fecha.',
+    'Al iniciar una reunión de equipo, reviso si se cumplieron los compromisos de la reunión anterior.',
+    'Comparto con mi equipo cómo van los resultados del área, tanto cuando se cumplen como cuando no.'],
+ imp:'Lo que no se mide ni se revisa con frecuencia se descubre tarde, cuando la meta ya se perdió. Revisar indicadores, entender las desviaciones y acordar planes con responsables y fechas es lo que permite corregir a tiempo.',
+ acc:[['Rutina de indicadores','Define un día y una hora fijos (diarios o semanales) para revisar los indicadores de tu área y compártelos con tu equipo.'],
+      ['Plan de acción con nombre y fecha','Ante tu próxima desviación, escribe con el equipo la causa, la acción, el responsable y la fecha. Revísalo en la siguiente reunión.'],
+      ['Compromisos primero','Inicia tus reuniones revisando los compromisos de la reunión anterior: cumplido, en curso o pendiente.']]},
+{n:'Toma de decisiones',L:['Toma','de decisiones'],d:'Análisis de problemas, oportunidad de respuesta, solución de dificultades y responsabilidad.',
+ q:['Ante un problema de calidad o un reproceso, indago la causa raíz preguntando varios «por qué» antes de decidir la solución.',
+    'Cuando no tengo toda la información, decido dentro del plazo que exige la operación en lugar de aplazar la decisión.',
+    'Antes de cambiar una rutina, un turno o un método, consulto a las personas que lo ejecutan a diario.',
+    'Cuando una decisión mía no dio el resultado esperado, la reviso y la ajusto en lugar de defenderla.',
+    'Cuando surge un problema que no me corresponde resolver, lo escalo a tiempo explicando qué pasó, qué impacto tiene y qué propongo.'],
+ imp:'Decidir tarde, sin entender la causa o sin consultar a quienes ejecutan, genera reprocesos y desconfianza. Una buena decisión de jefe combina análisis, oportunidad y responsabilidad por sus consecuencias.',
+ acc:[['Los cinco porqués','En tu próximo problema de calidad o reproceso, pregunta «¿por qué?» hasta llegar a una causa que sí puedas intervenir, antes de decidir.'],
+      ['Escuchar a quien ejecuta','Antes de cambiar una rutina, un turno o un método, consulta a dos personas que lo hacen a diario.'],
+      ['Fecha límite para decidir','Cuando falte información, define qué dato mínimo necesitas y en qué momento vas a decidir, aunque no tengas todo.']]},
+{n:'Gestión del equipo',L:['Gestión','del equipo'],d:'Colaboración, manejo de conflictos, motivación y construcción de acuerdos.',
+ q:['Cuando dos trabajadores tienen un conflicto, intervengo con ambos para llegar a acuerdos, en lugar de esperar que se resuelva solo.',
+    'Cuando alguien del equipo propone una mejora, la evalúo con él y le informo si se aplicará o por qué no.',
+    'Cuando una persona se ausenta repetidamente, converso con ella para conocer la causa antes de aplicar una medida disciplinaria.',
+    'Cuando asigno turnos, permisos o tareas poco deseadas, aplico criterios que el equipo conoce.',
+    'En semanas de alta presión por resultados, reviso cómo está repartida la carga entre las personas de mi equipo y la ajusto si hay desequilibrios.'],
+ imp:'El equipo es quien produce el resultado. Los conflictos sin resolver, el desánimo en semanas de presión y los criterios poco claros se notan en el ausentismo, en la calidad y en el ambiente de trabajo.',
+ acc:[['Intervenir a tiempo','Ante el próximo conflicto entre dos personas, reúnelas, escucha a cada una y acuerden por escrito cómo trabajarán juntas.'],
+      ['Criterios visibles','Explica al equipo cómo asignas turnos, permisos y tareas poco deseadas, y por qué.'],
+      ['Cargas en semanas de presión','En una semana exigente, revisa cómo está repartida la carga y ajústala si alguien está sobrecargado.']]}
+];
+const GEN=[['Pide una mirada externa','Pregunta a dos personas de tu equipo en qué te gustaría que mejoraras como jefe, y escucha sin justificarte.'],
+           ['Contrasta con tu jefe','Comparte esta rueda con tu jefe y pídele un ejemplo concreto de cada dimensión en el que me haya visto actuar.'],
+           ['Enseña lo que haces bien','Elige una dimensión y acompaña a otro jefe o supervisor en cómo la aplicas en tu día a día.']];
+const CLS={prio:{t:'Requiere atención prioritaria',r:'0 a 1',s:'Hoy practicas pocos de los comportamientos de esta dimensión. Es un buen lugar para empezar.'},
+           dev:{t:'En desarrollo',r:'2 a 3',s:'Ya practicas parte de estos comportamientos, aunque todavía no de forma constante.'},
+           cons:{t:'Fortaleza en consolidación',r:'4',s:'Practicas casi todos los comportamientos; queda uno por afianzar.'},
+           fort:{t:'Fortaleza identificada',r:'5',s:'Practicas habitualmente todos los comportamientos de esta dimensión.'}};
+const cls=s=>s<=1?'prio':s<=3?'dev':s===4?'cons':'fort';
+const FOOT='Elaborado por la analista de medición de competencias de AVSA - V 2026';
+const DISC='Este resultado refleja tu propia percepción en este momento. Las categorías son orientativas y no corresponden a niveles psicométricos validados. Las ocho dimensiones no identifican directamente tu estilo de liderazgo, tu efectividad como jefe ni tu desempeño, y esto no es una evaluación de desempeño. Úsalo como punto de partida para conversar y decidir qué fortalecer, idealmente contrastándolo con la mirada de tu equipo y de tu jefe.';
+
+const DISCG='Los resultados del grupo son la suma de autopercepciones individuales. Las categorías son orientativas y no corresponden a niveles psicométricos validados. No identifican directamente el estilo de liderazgo, la efectividad ni el desempeño de las personas, y no son una evaluación de desempeño. Úsalos para abrir la conversación del taller.';
+const ST=DIMS.flatMap((d,i)=>d.q.map(t=>({t,dim:i})));
+const COL='ruedaSesiones';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1];
+const VIEWS=['vCfg','vHome','vWait','vQ','vRes','vLogin','vNew','vHost'];
+function show(id){VIEWS.forEach(v=>$('#'+v).hidden=v!==id);window.scrollTo(0,0)}
+const params=new URLSearchParams(location.search);
+const PANEL=params.has('panel');
+let fb=null,auth=null,db=null;
+const ts=()=>firebase.firestore.FieldValue.serverTimestamp();
+const sesRef=c=>db.collection(COL).doc(c);
+function msgErr(e){
+  const c=(e&&e.code)||'';
+  if(c==='auth/operation-not-allowed')return'Falta activar el acceso anónimo (o el de correo) en Firebase Authentication.';
+  if(c==='auth/wrong-password'||c==='auth/invalid-credential'||c==='auth/user-not-found'||c==='auth/invalid-login-credentials')return'Correo o contraseña incorrectos.';
+  if(c==='auth/invalid-email')return'El correo no es válido.';
+  if(c==='auth/too-many-requests')return'Demasiados intentos. Espera unos minutos.';
+  if(c==='permission-denied'||c==='firestore/permission-denied')return'Sin permiso para esta acción. Revisa las reglas de Firestore.';
+  if(c==='unavailable'||c==='auth/network-request-failed')return'Sin conexión con el servicio. Revisa tu internet.';
+  return'Ocurrió un problema ('+(c||'error')+'). Intenta de nuevo.';
+}
+
+/* ================= Rueda ================= */
+function polar(cx,cy,r,deg){const a=deg*Math.PI/180;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]}
+function sector(cx,cy,r1,r2,a1,a2){const f=v=>v.toFixed(1),p=(r,a)=>polar(cx,cy,r,a).map(f).join(' ');return`M${p(r2,a1)}A${r2} ${r2} 0 0 1 ${p(r2,a2)}L${p(r1,a2)}A${r1} ${r1} 0 0 0 ${p(r1,a1)}Z`}
+function wheelSVG(sc,o){
+  o=o||{};const C=350,R0=58,R=192,T=(R-R0)/5;let g='';
+  for(let i=0;i<8;i++){
+    const th=-90+i*45,a1=th-21.5,a2=th+21.5,s=sc?Math.round(sc[i]):0,c=sc?cls(s):'';
+    for(let k=0;k<5;k++)g+=`<path class="${sc&&k<s?'f-'+c:'f-track'}" d="${sector(C,C,R0+k*T+1.6,R0+(k+1)*T-1.6,a1,a2)}"/>`;
+    const [bx,by]=polar(C,C,R+22,th);
+    g+=`<circle class="wbadge" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="12"/><text class="wbn" x="${bx.toFixed(1)}" y="${by.toFixed(1)}">${i+1}</text>`;
+    const cs=Math.cos(th*Math.PI/180),sn=Math.sin(th*Math.PI/180),[px,py]=polar(C,C,R+42,th);
+    const lines=DIMS[i].L.slice(),n=lines.length+(sc?1:0),H=n*16;
+    const anchor=cs>.3?'start':cs<-.3?'end':'middle',yt=sn<-.5?py-H:sn>.5?py:py-H/2,xo=anchor==='start'?px+2:anchor==='end'?px-2:px;
+    let t=lines.map((l,j)=>`<tspan x="${xo.toFixed(1)}" y="${(yt+j*16+12).toFixed(1)}">${esc(l)}</tspan>`).join('');
+    if(sc)t+=`<tspan class="sc" x="${xo.toFixed(1)}" y="${(yt+lines.length*16+12).toFixed(1)}">${esc(o.fmt?o.fmt(sc[i]):sc[i]+' de 5')}</tspan>`;
+    g+=`<text class="wl wn" text-anchor="${anchor}">${t}</text>`;
+  }
+  g+=`<text class="wc1" x="${C}" y="${C+(o.c2?6:14)}">${esc(o.c1||'')}</text>`+(o.c2?`<text class="wc2" x="${C}" y="${C+26}">${esc(o.c2)}</text>`:'');
+  return`<svg viewBox="0 0 700 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${esc(o.aria||'Rueda de liderazgo')}">${g}</svg>`;
+}
+const legendHTML=()=>`<div class="legend">${Object.keys(CLS).map(k=>`<span><i class="dot d-${k}"></i>${CLS[k].t} (${CLS[k].r})</span>`).join('')}</div>`;
+
+/* ================= Informe individual ================= */
+function compute(A){
+  const sc=DIMS.map((_,i)=>[0,1,2,3,4].reduce((a,j)=>a+A[i*5+j],0));
+  const idx=sc.map((_,i)=>i),total=sc.reduce((a,b)=>a+b,0),max=Math.max(...sc),min=Math.min(...sc);
+  const desc=[...idx].sort((a,b)=>sc[b]-sc[a]||a-b),asc=[...idx].sort((a,b)=>sc[a]-sc[b]||a-b);
+  const yes=i=>DIMS[i].q.filter((_,j)=>A[i*5+j]===1),no=i=>DIMS[i].q.filter((_,j)=>A[i*5+j]===0);
+  const fort=desc.filter(i=>sc[i]>=4).slice(0,3);
+  let opp=asc.filter(i=>sc[i]<=3).slice(0,3),oppSoft=false;
+  if(!opp.length){opp=asc.filter(i=>sc[i]===4).slice(0,3);oppSoft=true}
+  return{sc,total,pct:Math.round(total/40*100),max,min,top:idx.filter(i=>sc[i]===max),fort,opp,oppSoft,chal:asc[0],tied:idx.filter(i=>sc[i]===min&&i!==asc[0]),yes,no,desc};
+}
+function profileText(m){
+  if(m.max===0)return'En esta autoevaluación no marcaste ningún comportamiento como habitual. Es un punto de partida honesto: la rueda te muestra por dónde empezar.';
+  if(m.top.length===8)return`Tu rueda es pareja: las ocho dimensiones tienen la misma puntuación (${m.max} de 5).`;
+  return`Las dimensiones con más comportamientos identificados son ${names(m.top.map(i=>DIMS[i].n))} (${m.max} de 5). Son los comportamientos que hoy más reconoces en tu forma de dirigir.`;
+}
+function challengeText(m){
+  const d=DIMS[m.chal];
+  if(m.min===5)return{lead:'En esta autoevaluación las ocho dimensiones aparecen como fortaleza identificada. Tu desafío es sostener esos comportamientos cuando hay presión y comprobar si tu equipo y tu jefe los perciben igual que tú.',why:'',acc:GEN};
+  const lead=m.min<=3?`Tu dimensión con menor puntuación es ${d.n} (${m.min} de 5).`:`Todas tus dimensiones tienen 4 puntos o más. La que tiene menos comportamientos identificados es ${d.n} (${m.min} de 5), así que el desafío es consolidarla.`;
+  const tie=m.tied.length?` Comparten esa puntuación ${names(m.tied.map(i=>DIMS[i].n))}; empieza por ${d.n} y revisa las demás después.`:'';
+  return{lead:lead+tie,why:d.imp,acc:d.acc};
+}
+let lastModel=null,lastName='';
+function renderIndividual(A,missing){
+  const m=compute(A);lastModel=m;
+  const li=a=>a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'';
+  const fecha=new Date().toLocaleDateString('es-CO',{day:'numeric',month:'long',year:'numeric'});
+  let h=`<div class="rh"><p class="kicker">Mi resultado individual</p><h1 id="rtitle">Mi rueda de liderazgo</h1><p class="muted" style="margin-top:8px">${fecha}</p></div>`;
+  if(missing)h+=`<p class="warnbox">No registraste respuesta en ${missing} afirmación${missing===1?'':'es'}. Cuentan como 0 puntos en este resultado.</p>`;
+  h+=`<div class="stats"><div class="stat"><small>Puntuación global</small><strong>${m.total}<span> / 40</span></strong></div><div class="stat"><small>Comportamientos identificados</small><strong>${m.pct}<span> %</span></strong></div></div>`;
+  h+=`<div class="wheelbox">${wheelSVG(m.sc,{c1:String(m.total),c2:'de 40',aria:'Rueda de liderazgo. '+DIMS.map((d,i)=>`${d.n}: ${m.sc[i]} de 5`).join('. ')})}${legendHTML()}<p class="scalecap">Escala de 0 a 5 por dimensión. Cada anillo, del centro hacia el borde, representa un comportamiento que identificaste como habitual.</p></div>`;
+  h+=`<h2 class="sec">Mis ocho dimensiones</h2><table class="tbl"><thead><tr><th>Dimensión</th><th>Puntuación</th><th>Interpretación</th></tr></thead><tbody>${DIMS.map((d,i)=>{const s=m.sc[i],c=cls(s);return`<tr><td><span class="num">${i+1}</span><span class="dn">${esc(d.n)}</span></td><td><strong>${s}</strong> de 5 · ${s*20} %<div class="bar" aria-hidden="true"><i class="b-${c}" style="width:${s*20}%"></i></div></td><td><span class="chip"><i class="dot d-${c}"></i>${CLS[c].t}</span><p>${CLS[c].s}</p></td></tr>`}).join('')}</tbody></table>`;
+  h+=`<h2 class="sec">Mi informe individual</h2>`;
+  h+=`<div class="rep"><h3><i>A.</i>Mi perfil de liderazgo</h3><div class="pills">${m.max===0||m.top.length===8?'':m.top.map(i=>`<span class="pill">${esc(DIMS[i].n)} · ${m.max}/5</span>`).join('')}</div><p>${esc(profileText(m))}</p></div>`;
+  h+=`<div class="rep"><h3><i>B.</i>Mis fortalezas</h3>`;
+  if(m.fort.length)h+=m.fort.map(i=>`<h4>${esc(DIMS[i].n)} <span>· ${m.sc[i]} de 5</span></h4><p class="note" style="margin:0">Lo que ya haces habitualmente:</p>${li(m.yes(i))}`).join('');
+  else{const t=m.desc.filter(i=>m.sc[i]>0).slice(0,2);h+=t.length?`<p>Todavía no aparece una dimensión como fortaleza consolidada, pero ya practicas comportamientos valiosos:</p>`+t.map(i=>`<h4>${esc(DIMS[i].n)} <span>· ${m.sc[i]} de 5</span></h4>${li(m.yes(i))}`).join(''):`<p>No marcaste comportamientos habituales, así que no hay fortalezas para listar. Empieza por el desafío de más abajo.</p>`}
+  h+=`</div><div class="rep"><h3><i>C.</i>Mis oportunidades de mejora</h3>`;
+  if(m.opp.length)h+=(m.oppSoft?`<p>Todas tus dimensiones están en 4 puntos o más. Estas tienen comportamientos aún por afianzar:</p>`:'')+m.opp.map(i=>`<h4>${esc(DIMS[i].n)} <span>· ${m.sc[i]} de 5</span></h4><p class="note" style="margin:0">Comportamientos que hoy no son habituales en tu gestión:</p>${li(m.no(i))}`).join('');
+  else h+=`<p>Marcaste todos los comportamientos como habituales. Vale la pena contrastarlo con la mirada de tu equipo y de tu jefe.</p>`;
+  const ch=challengeText(m);
+  h+=`</div><div class="rep"><h3><i>D.</i>Mi principal desafío</h3>${m.min<5?`<div class="pills"><span class="pill">${esc(DIMS[m.chal].n)} · ${m.min}/5</span></div>`:''}<p>${esc(ch.lead)}</p>${ch.why?`<h4>Por qué es importante fortalecerla</h4><p>${esc(ch.why)}</p>`:''}</div>`;
+  h+=`<div class="rep"><h3><i>E.</i>Tres acciones para mi trabajo diario</h3><p class="note" style="margin-top:0">Elige una para empezar esta semana.</p><ol class="acts">${ch.acc.map(a=>`<li><div><b>${esc(a[0])}</b>${esc(a[1])}</div></li>`).join('')}</ol></div>`;
+  h+=`<div class="disc">${esc(DISC)}</div>`;
+  $('#resBody').innerHTML=h;
+  $('#copybox').hidden=true;
+}
+function buildText(){
+  const m=lastModel,ch=challengeText(m),L=['LA RUEDA DE MI LIDERAZGO','Taller «Liderar para lograr»','',`Puntuación global: ${m.total} de 40 (${m.pct} %)`,''];
+  DIMS.forEach((d,i)=>L.push(`${i+1}. ${d.n}: ${m.sc[i]} de 5 · ${CLS[cls(m.sc[i])].t}`));
+  L.push('','A. MI PERFIL DE LIDERAZGO',profileText(m),'','B. MIS FORTALEZAS');
+  if(m.fort.length)m.fort.forEach(i=>{L.push(`${DIMS[i].n} (${m.sc[i]} de 5)`);m.yes(i).forEach(t=>L.push('  - '+t))});else L.push('Aún sin dimensiones con 4 o más puntos.');
+  L.push('','C. MIS OPORTUNIDADES DE MEJORA');
+  if(m.opp.length)m.opp.forEach(i=>{L.push(`${DIMS[i].n} (${m.sc[i]} de 5)`);m.no(i).forEach(t=>L.push('  - '+t))});else L.push('Sin comportamientos pendientes marcados.');
+  L.push('','D. MI PRINCIPAL DESAFÍO',ch.lead);if(ch.why)L.push(ch.why);
+  L.push('','E. TRES ACCIONES');ch.acc.forEach((a,k)=>L.push(`${k+1}. ${a[0]}: ${a[1]}`));
+  L.push('',DISC,'',FOOT);return L.join('\n');
+}
+$('#cp').onclick=async()=>{
+  const t=buildText();
+  try{await navigator.clipboard.writeText(t);$('#cpHint').textContent='Resumen copiado.';}
+  catch(e){const b=$('#copybox');b.hidden=false;b.value=t;b.focus();b.select();$('#cpHint').textContent='Selecciona el texto de abajo y cópialo.'}
+};
+
+/* ================= Participante ================= */
+const P={code:null,uid:null,alias:null,ses:null,mine:{},unsubs:[],hb:null,tm:null,lastIdx:-2,key:null,t0:Date.now()};
+function cleanP(){P.unsubs.forEach(u=>{try{u()}catch(e){}});P.unsubs=[];clearInterval(P.hb);P.hb=null;clearInterval(P.tm);P.tm=null;P.key=null;P.ses=null;P.sesLoaded=false;P.mine={};P.lastIdx=-2}
+function aliasFor(code){
+  const k='rueda_alias_'+code;let a=null;try{a=localStorage.getItem(k)}catch(e){}
+  if(!a){const ch='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';a='P-'+Array.from({length:3},()=>ch[Math.floor(Math.random()*ch.length)]).join('');try{localStorage.setItem(k,a)}catch(e){}}
+  return a;
+}
+function ensureAuth(){
+  return new Promise((res,rej)=>{
+    const u=auth.currentUser;if(u)return res(u);
+    const off=auth.onAuthStateChanged(x=>{if(x){off();res(x)}});
+    auth.signInAnonymously().catch(e=>{off();rej(e)});
+  });
+}
+async function joinSession(code,auto){
+  $('#homeErr').textContent='';
+  try{
+    const u=await ensureAuth();
+    const snap=await sesRef(code).get();
+    if(!snap.exists){if(!auto)$('#homeErr').textContent='No encontramos esa sesión. Revisa el código con tu facilitador.';else{try{localStorage.removeItem('rueda_part')}catch(e){}}show('vHome');return}
+    cleanP();P.code=code;P.uid=u.uid;P.alias=aliasFor(code);
+    try{await sesRef(code).collection('participantes').doc(P.uid).set({alias:P.alias,ingreso:ts(),visto:ts()},{merge:true})}catch(e){if(snap.data().estado!=='finalizada')throw e}
+    try{localStorage.setItem('rueda_part',code)}catch(e){}
+    $('#meAlias').textContent=P.alias;
+    P.unsubs.push(sesRef(code).collection('respuestas').where('u','==',P.uid).onSnapshot(q=>{P.mine={};q.forEach(d=>{const x=d.data();P.mine[x.i]=x.v});renderP()},e=>{console.error(e)}));
+    P.unsubs.push(sesRef(code).onSnapshot(s=>{P.ses=s.exists?s.data():null;P.sesLoaded=true;renderP()},e=>{console.error(e)}));
+    P.tm=setInterval(tickP,250);
+    P.hb=setInterval(()=>{if(P.ses&&P.ses.estado!=='finalizada')sesRef(code).collection('participantes').doc(P.uid).set({visto:ts()},{merge:true}).catch(()=>{})},45000);
+  }catch(e){$('#homeErr').textContent=msgErr(e);show('vHome')}
+}
+const go=id=>{if($('#'+id).hidden)show(id)};
+function renderP(){
+  const s=P.ses;
+  if(!P.sesLoaded)return;
+  if(!s){if(P.code){show('vHome');$('#homeErr').textContent='La sesión ya no existe.'}return}
+  if(s.estado==='lobby'){go('vWait');return}
+  if(s.estado==='finalizada'){
+    const answered=Object.keys(P.mine).length;
+    if(!answered){go('vRes');$('#resBody').innerHTML='<div class="rep" style="margin-top:20px"><h3>El ejercicio finalizó</h3><p>No registraste respuestas en esta sesión, por eso no hay resultado individual.</p></div>';return}
+    const A=Array.from({length:40},(_,i)=>P.mine[i]===1?1:0);
+    renderIndividual(A,40-answered);go('vRes');return;
+  }
+  /* activa */
+  const i=s.idx;
+  go('vQ');
+  const st=ST[i];if(!st)return;
+  if(P.lastIdx!==i){
+    $('#qDim').textContent=`Dimensión ${st.dim+1} · ${DIMS[st.dim].n}`;
+    $('#qText').textContent=st.t;$('#qStatus').textContent='';$('#qStatus').className='';
+    P.lastIdx=i;window.scrollTo(0,0);
+  }
+  $('#qNum').textContent=`Afirmación ${i+1} de 40`;
+  $('#qBar').style.width=((i+1)/40*100)+'%';$('#qProg').setAttribute('aria-valuenow',i+1);
+  const n=Object.keys(P.mine).length;$('#qMine').textContent=`${n} ${n===1?'respondida':'respondidas'}`;
+  const v=P.mine[i],open=s.abierta===true;
+  $('#bSi').setAttribute('aria-pressed',v===1);$('#bNo').setAttribute('aria-pressed',v===0);
+  $('#bSi').disabled=$('#bNo').disabled=!open;
+  $('#qClosed').hidden=open;
+  $('#bSi').classList.toggle('dim',v===0);$('#bNo').classList.toggle('dim',v===1);
+  const gr=$('#qGroup');
+  if(!open&&s.res&&s.res.n>=MIN_GRUPO){const si=Math.round(s.res.si/s.res.n*100);gr.hidden=false;$('#qGsplit').innerHTML=`<div class="si" style="width:${si}%">${si>=12?'Sí '+si+' %':''}</div><div class="no" style="width:${100-si}%">${100-si>=12?'No '+(100-si)+' %':''}</div>`}else gr.hidden=true;
+  const key=i+'_'+s.ini+'_'+s.abierta;if(P.key!==key){P.key=key;P.t0=Date.now()}
+  tickP();
+  if(open&&v!==undefined&&$('#qStatus').className!=='bad'){$('#qStatus').className='ok';$('#qStatus').textContent='Respuesta guardada. Puedes cambiarla mientras esté abierta.'}
+  else if(open&&v===undefined&&$('#qStatus').className!=='bad'){$('#qStatus').className='';$('#qStatus').textContent=''}
+  else if(!open)$('#qStatus').textContent='';
+}
+function tickP(){
+  const s=P.ses,tm=$('#qTm');
+  if(!s||s.estado!=='activa'||!s.abierta||!(s.dur>0)){tm.hidden=true;return}
+  const rem=Math.max(0,s.dur-(Date.now()-P.t0)/1000);
+  tm.hidden=false;$('#qTmN').textContent=Math.ceil(rem);
+  const b=$('#qTmBar');b.style.width=(rem/s.dur*100)+'%';b.classList.toggle('low',rem<=5);
+}
+async function answer(v){
+  const s=P.ses;if(!s||s.estado!=='activa'||!s.abierta)return;
+  const i=s.idx,prev=P.mine[i];P.mine[i]=v;$('#qStatus').className='';$('#qStatus').textContent='Guardando…';renderP();
+  try{
+    await sesRef(P.code).collection('respuestas').doc(P.uid+'_'+i).set({u:P.uid,i:i,v:v,t:ts()});
+    $('#qStatus').className='ok';$('#qStatus').textContent='¡Respuesta enviada! Puedes cambiarla mientras esté abierta.';
+  }catch(e){
+    if(prev===undefined)delete P.mine[i];else P.mine[i]=prev;
+    $('#qStatus').className='bad';$('#qStatus').textContent='No se pudo guardar: la afirmación pudo haberse cerrado o perdiste conexión. Intenta de nuevo.';renderP();
+  }
+}
+$('#bSi').onclick=()=>answer(1);$('#bNo').onclick=()=>answer(0);
+$('#code').addEventListener('input',e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,'')});
+$('#code').addEventListener('keydown',e=>{if(e.key==='Enter')$('#join').click()});
+$('#join').onclick=()=>{const c=$('#code').value.trim();if(c.length!==6){$('#homeErr').textContent='El código tiene 6 caracteres.';return}joinSession(c,false)};
+$('#leave').onclick=()=>{cleanP();P.code=null;try{localStorage.removeItem('rueda_part')}catch(e){};history.replaceState(null,'',location.pathname);$('#code').value='';$('#homeErr').textContent='';show('vHome')};
+
+/* ================= Facilitador ================= */
+const H={seen:new Set(),tk:null,code:null,ses:null,people:{},R:[],unsubs:[],uid:null,confirmFin:false,timer:null};
+function cleanH(){H.unsubs.forEach(u=>{try{u()}catch(e){}});H.unsubs=[];H.ses=null;H.people={};H.R=[];H.code=null;clearInterval(H.timer);clearInterval(H.tk);H.seen=new Set()}
+const linkFor=c=>location.origin==='null'||location.protocol==='file:'?location.href.split('?')[0].split('#')[0]+'?s='+c:location.origin+location.pathname+'?s='+c;
+async function isAdmin(uid){try{return(await db.collection('admins').doc(uid).get()).exists}catch(e){return false}}
+$('#fLogin').onclick=async()=>{
+  $('#loginErr').textContent='';
+  const em=$('#fEmail').value.trim(),pw=$('#fPass').value;
+  if(!em||!pw){$('#loginErr').textContent='Escribe tu correo y tu contraseña.';return}
+  try{await auth.signInWithEmailAndPassword(em,pw)}catch(e){$('#loginErr').textContent=msgErr(e)}
+};
+$('#fPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('#fLogin').click()});
+async function outPanel(){cleanH();try{localStorage.removeItem('rueda_host')}catch(e){};await auth.signOut();show('vLogin')}
+['#fOut1','#hOut2','#hOut3'].forEach(s=>$(s).onclick=outPanel);
+async function afterLogin(u){
+  H.uid=u.uid;
+  if(!(await isAdmin(u.uid))){await auth.signOut();show('vLogin');$('#loginErr').textContent='Este usuario no tiene permiso de facilitador.';return}
+  let c=null;try{c=localStorage.getItem('rueda_host')}catch(e){}
+  if(c){try{const s=await sesRef(c).get();if(s.exists&&s.data().hostUid===u.uid){startHost(c);return}}catch(e){}}
+  show('vNew');
+}
+const CH='ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+async function createSession(){
+  $('#newErr').textContent='';$('#mkSes').disabled=true;
+  try{
+    for(let n=0;n<6;n++){
+      const c=Array.from({length:6},()=>CH[Math.floor(Math.random()*CH.length)]).join('');
+      if((await sesRef(c).get()).exists)continue;
+      await sesRef(c).set({hostUid:H.uid,estado:'lobby',idx:-1,abierta:false,dur:20,ini:0,res:null,creada:ts()});
+      try{localStorage.setItem('rueda_host',c)}catch(e){}
+      startHost(c);return;
+    }
+    $('#newErr').textContent='No se pudo generar un código libre. Intenta de nuevo.';
+  }catch(e){$('#newErr').textContent=msgErr(e)}
+  finally{$('#mkSes').disabled=false}
+}
+$('#mkSes').onclick=createSession;
+$('#hNew').onclick=()=>{cleanH();try{localStorage.removeItem('rueda_host')}catch(e){};show('vNew')};
+function startHost(code){
+  cleanH();H.code=code;
+  $('#hCode').textContent=code;$('#hLink').textContent=linkFor(code);
+  H.unsubs.push(sesRef(code).onSnapshot(s=>{H.ses=s.exists?s.data():null;schedHost()},e=>console.error(e)));
+  H.unsubs.push(sesRef(code).collection('participantes').onSnapshot(q=>{H.people={};q.forEach(d=>{const x=d.data();H.people[d.id]={alias:x.alias||'?',visto:x.visto&&x.visto.toMillis?x.visto.toMillis():Date.now()}});schedHost()},e=>console.error(e)));
+  H.unsubs.push(sesRef(code).collection('respuestas').onSnapshot(q=>{H.R=q.docs.map(d=>d.data());schedHost()},e=>console.error(e)));
+  H.timer=setInterval(schedHost,15000);H.tk=setInterval(hostTick,250);
+  show('vHost');
+}
+let hT=null;function schedHost(){if(hT)return;hT=setTimeout(()=>{hT=null;renderHost()},120)}
+const connected=()=>Object.values(H.people).filter(p=>Date.now()-p.visto<100000);
+const upd=o=>sesRef(H.code).update(o).catch(e=>alert(msgErr(e)));
+$('#hCopy').onclick=async()=>{try{await navigator.clipboard.writeText(linkFor(H.code));$('#hCopy').textContent='Enlace copiado'}catch(e){$('#hCopy').textContent='Copia el enlace a mano'}setTimeout(()=>$('#hCopy').textContent='Copiar enlace',2200)};
+const openQ=o=>upd(Object.assign({abierta:true,ini:Date.now(),res:null},o));
+function resNow(i){let n=0,si=0;H.R.forEach(r=>{if(r.i===i){n++;if(r.v===1)si++}});return{n,si}}
+function closeQ(){
+  const s=H.ses;if(!s||!s.abierta)return;const i=s.idx;
+  upd({abierta:false,res:resNow(i)});
+  setTimeout(()=>{const c=H.ses;if(c&&c.estado==='activa'&&c.idx===i&&!c.abierta){const r=resNow(i);if(!c.res||c.res.n!==r.n||c.res.si!==r.si)upd({res:r})}},900);
+}
+function hostTick(){
+  const s=H.ses;if(!s||s.estado!=='activa')return;
+  if(!(s.dur>0)||!s.ini)return;
+  const rem=s.abierta?Math.max(0,s.dur-(Date.now()-s.ini)/1000):0;
+  $('#hTmN').textContent=Math.ceil(rem);$('#hTmBar').style.width=(rem/s.dur*100)+'%';$('#hTmBar').classList.toggle('low',rem<=5);
+  if(s.abierta&&rem<=0)closeQ();
+}
+$('#hStart').onclick=()=>openQ({estado:'activa',idx:0});
+$('#hNext').onclick=()=>{const i=H.ses.idx;if(i<39)openQ({idx:i+1});else{H.confirmFin=true;renderHost()}};
+$('#hPrev').onclick=()=>{const i=H.ses.idx;if(i>0)openQ({idx:i-1})};
+$('#hToggle').onclick=()=>{if(H.ses.abierta)closeQ();else openQ({})};
+$('#hDur').onchange=()=>upd({dur:+$('#hDur').value});
+$('#hFin').onclick=()=>{H.confirmFin=true;renderHost()};
+$('#hFinNo').onclick=()=>{H.confirmFin=false;renderHost()};
+$('#hFinYes').onclick=()=>{H.confirmFin=false;upd({estado:'finalizada',abierta:false})};
+$('#hReopen').onclick=()=>openQ({estado:'activa',idx:39});
+function peopleChips(el){
+  const now=Date.now(),a=Object.values(H.people).sort((x,y)=>x.alias.localeCompare(y.alias));
+  el.innerHTML=a.length?a.map(p=>{const k=p.alias+el.id,nw=!H.seen.has(k);H.seen.add(k);return`<span class="${(now-p.visto<100000?'on ':'')+(nw?'new':'')}">${esc(p.alias)}</span>`}).join(''):'<span>Aún no hay participantes</span>';
+}
+function groupStats(){
+  const users=new Set(),dSi=Array(8).fill(0),dN=Array(8).fill(0),sSi=Array(40).fill(0),sN=Array(40).fill(0);
+  H.R.forEach(r=>{if(!(r.i>=0&&r.i<40))return;users.add(r.u);const d=Math.floor(r.i/5);dN[d]++;sN[r.i]++;if(r.v===1){dSi[d]++;sSi[r.i]++}});
+  return{n:users.size,dSi,dN,sSi,sN,avg:dSi.map((s,d)=>dN[d]?s/dN[d]*5:0),pct:dSi.map((s,d)=>dN[d]?Math.round(s/dN[d]*100):0)};
+}
+function renderHost(){
+  const s=H.ses;if(!s)return;
+  const con=connected().length,tot=Object.keys(H.people).length;
+  $('#hConn').textContent=`${con} conectado${con===1?'':'s'}`+(tot>con?` · ${tot} en total`:'');
+  $('#hState').textContent=s.estado==='lobby'?'Sala de espera':s.estado==='activa'?'En curso':'Finalizado';
+  $('#hLobby').hidden=s.estado!=='lobby';$('#hLive').hidden=s.estado!=='activa';$('#hEnd').hidden=s.estado!=='finalizada';
+  if(s.estado==='lobby'){peopleChips($('#hPeopleL'));$('#hStart').disabled=false;$('#hPin').textContent=H.code;$('#hLobbyLink').textContent=linkFor(H.code);$('#hCount').textContent=con;$('#hCountL').textContent=con===1?'participante conectado':'participantes conectados'}
+  if(s.estado==='activa'){
+    const i=s.idx,st=ST[i],g=groupStats();
+    $('#hDim').textContent=`Afirmación ${i+1} de 40 · Dimensión ${st.dim+1}: ${DIMS[st.dim].n}`;
+    $('#hText').textContent=st.t;
+    const ans=g.sN[i],base=Math.max(con,ans,1);
+    $('#hAns').textContent=`${ans} de ${Math.max(con,ans)} han respondido`;
+    $('#hOpen').textContent=s.abierta?'Respuestas abiertas':'Respuestas cerradas';
+    $('#hRbar').style.width=Math.min(100,ans/base*100)+'%';
+    const sp=$('#hSplit');
+    if(!s.abierta&&ans>=MIN_GRUPO){const si=Math.round(g.sSi[i]/ans*100);sp.innerHTML=`<div class="split" aria-label="Sí ${si} %, no ${100-si} %"><div class="si" style="width:${si}%">${si>=12?'Sí '+si+' %':''}</div><div class="no" style="width:${100-si}%">${100-si>=12?'No '+(100-si)+' %':''}</div></div>`}
+    else if(!s.abierta)sp.innerHTML=`<p class="muted" style="margin-top:10px;font-size:14px">La distribución se muestra con al menos ${MIN_GRUPO} respuestas, para proteger el anonimato.</p>`;
+    else sp.innerHTML='';
+    $('#hTm').hidden=!(s.dur>0);if(document.activeElement!==$('#hDur'))$('#hDur').value=String(s.dur==null?20:s.dur);hostTick();
+    $('#hToggle').textContent=s.abierta?'Cerrar respuestas':'Reabrir respuestas';
+    $('#hPrev').disabled=i===0;$('#hNext').textContent=i===39?'Terminar':'Siguiente';
+    $('#hConfirm').hidden=!H.confirmFin;
+    const map=$('#hMap');
+    if(!map.dataset.b){map.dataset.b=1;map.innerHTML=DIMS.map((d,di)=>`<div class="col"><div class="h" title="${esc(d.n)}">${di+1}</div>${[0,1,2,3,4].map(j=>`<button type="button" data-i="${di*5+j}" aria-label="Afirmación ${di*5+j+1}">${di*5+j+1}</button>`).join('')}</div>`).join('');map.onclick=e=>{const b=e.target.closest('button');if(b)openQ({idx:+b.dataset.i})}}
+    map.querySelectorAll('button').forEach(b=>{const k=+b.dataset.i;b.className=k===i?'cur':g.sN[k]>0?'seen':''});
+    peopleChips($('#hPeople'));
+  }
+  if(s.estado==='finalizada'){
+    const g=groupStats();
+    $('#hEndSub').textContent=`${g.n} participante${g.n===1?'':'s'} con respuestas.`;
+    const box=$('#hGroup');
+    if(g.n<MIN_GRUPO){box.innerHTML=`<p class="gnote">Hay menos de ${MIN_GRUPO} participantes con respuestas. Para proteger el anonimato, los resultados del grupo se muestran desde ${MIN_GRUPO} personas.</p>`;return}
+    const order=[...Array(8).keys()].sort((a,b)=>g.avg[b]-g.avg[a]||a-b);
+    const stp=[...Array(40).keys()].filter(k=>g.sN[k]>0).map(k=>({k,p:Math.round(g.sSi[k]/g.sN[k]*100)})).sort((a,b)=>b.p-a.p||a.k-b.k);
+    const pod=[order[1],order[0],order[2]].map((d,k)=>{const rank=[2,1,3][k],h=[150,190,120][k];return`<div class="pl p${rank}"><span>${esc(DIMS[d].n)}</span><div class="bx" style="height:${h}px">${rank}<small>${g.avg[d].toFixed(1)} de 5</small></div></div>`}).join('');
+    box.innerHTML=`<h3 style="font-size:28px;margin:26px 0 0;text-align:center">Dimensiones con más comportamientos habituales en el grupo</h3><div class="podium">${pod}</div><div class="wheelbox" style="background:var(--beige)">${wheelSVG(g.avg,{c1:g.avg.reduce((x,y)=>x+y,0).toFixed(1),c2:'de 40 (promedio)',fmt:v=>v.toFixed(1)+' de 5',aria:'Rueda del grupo. '+DIMS.map((d,i)=>`${d.n}: ${g.avg[i].toFixed(1)} de 5`).join('. ')})}${legendHTML()}<p class="scalecap">Cada anillo equivale a un comportamiento. El segmento muestra el promedio del grupo redondeado al entero más cercano.</p></div>
+    <h3 style="font-size:28px;margin:26px 0 10px">Dimensiones del grupo</h3>
+    <table class="tbl"><thead><tr><th>Dimensión</th><th>Promedio</th><th>Comportamientos habituales</th></tr></thead><tbody>${order.map(i=>{const c=cls(Math.round(g.avg[i]));return`<tr><td><span class="num">${i+1}</span><span class="dn">${esc(DIMS[i].n)}</span></td><td><strong>${g.avg[i].toFixed(1)}</strong> de 5<div class="bar" aria-hidden="true"><i class="b-${c}" style="width:${g.avg[i]*20}%"></i></div></td><td><span class="chip"><i class="dot d-${c}"></i>${g.pct[i]} % · ${CLS[c].t}</span></td></tr>`}).join('')}</tbody></table>
+    <div class="gtop"><div><h4>Comportamientos más frecuentes en el grupo</h4><ol>${stp.slice(0,3).map(x=>`<li>${esc(ST[x.k].t)} <b>(${x.p} %)</b></li>`).join('')}</ol></div><div><h4>Comportamientos menos frecuentes en el grupo</h4><ol>${stp.slice(-3).reverse().map(x=>`<li>${esc(ST[x.k].t)} <b>(${x.p} %)</b></li>`).join('')}</ol></div></div>
+    <p class="gnote">${esc(DISCG)}</p>`;
+  }
+}
+
+/* ================= Arranque ================= */
+function boot(){
+  if(!FIREBASE_CONFIG.apiKey||!FIREBASE_CONFIG.appId||typeof firebase==='undefined'){show('vCfg');return}
+  firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
+  if(PANEL){
+    show('vLogin');
+    auth.onAuthStateChanged(u=>{if(u&&!u.isAnonymous)afterLogin(u);else if(!u&&!$('#vLogin').hidden){}else if(u&&u.isAnonymous){auth.signOut()}});
+    return;
+  }
+  const c=(params.get('s')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+  if(c)$('#code').value=c;
+  let saved=null;try{saved=localStorage.getItem('rueda_part')}catch(e){}
+  if(saved&&(!c||c===saved)){show('vWait');joinSession(saved,true)}else show('vHome');
+}
+boot();
+</script></body></html>
