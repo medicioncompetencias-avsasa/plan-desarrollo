@@ -554,19 +554,23 @@ function ensureAuth(){
 }
 async function joinSession(code,auto){
   $('#homeErr').textContent='';
+  let paso='iniciar acceso anónimo';
   try{
     const u=await ensureAuth();
+    paso='leer la sesión';
     const snap=await sesRef(code).get();
     if(!snap.exists){if(!auto)$('#homeErr').textContent='No encontramos esa sesión. Revisa el código con tu facilitador.';else{try{localStorage.removeItem('rueda_part')}catch(e){}}show('vHome');return}
     cleanP();P.code=code;P.uid=u.uid;P.alias=aliasFor(code);
+    paso='registrar tu participación';
     try{await sesRef(code).collection('participantes').doc(P.uid).set({alias:P.alias,ingreso:ts(),visto:ts()},{merge:true})}catch(e){if(snap.data().estado!=='finalizada')throw e}
+    paso='escuchar la sesión';
     try{localStorage.setItem('rueda_part',code)}catch(e){}
     $('#meAlias').textContent=P.alias;
-    P.unsubs.push(sesRef(code).collection('respuestas').where('u','==',P.uid).onSnapshot(q=>{P.mine={};q.forEach(d=>{const x=d.data();P.mine[x.i]=x.v});renderP()},e=>{console.error(e)}));
-    P.unsubs.push(sesRef(code).onSnapshot(s=>{P.ses=s.exists?s.data():null;P.sesLoaded=true;renderP()},e=>{console.error(e)}));
+    P.unsubs.push(sesRef(code).collection('respuestas').where('u','==',P.uid).onSnapshot(q=>{P.mine={};q.forEach(d=>{const x=d.data();P.mine[x.i]=x.v});renderP()},e=>{console.error(e);$('#homeErr').textContent='Sin permiso al leer tus respuestas ('+(e.code||'error')+').'}));
+    P.unsubs.push(sesRef(code).onSnapshot(s=>{P.ses=s.exists?s.data():null;P.sesLoaded=true;renderP()},e=>{console.error(e);$('#homeErr').textContent='Sin permiso al escuchar la sesión ('+(e.code||'error')+').'}));
     P.tm=setInterval(tickP,250);
     P.hb=setInterval(()=>{if(P.ses&&P.ses.estado!=='finalizada')sesRef(code).collection('participantes').doc(P.uid).set({visto:ts()},{merge:true}).catch(()=>{})},45000);
-  }catch(e){$('#homeErr').textContent=msgErr(e);show('vHome')}
+  }catch(e){console.error(paso,e);$('#homeErr').textContent=msgErr(e)+' [Falló al '+paso+': '+(e.code||'error')+']';show('vHome')}
 }
 const go=id=>{if($('#'+id).hidden)show(id)};
 function renderP(){
